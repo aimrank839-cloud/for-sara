@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="co">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>limb0.imran l2assad</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Share+Tech+Mono&display=swap');
+        body { font-family: 'Share Tech Mono', monospace; background-color: #05050a; }
+        .cyber-title { font-family: 'Orbitron', sans-serif; text-shadow: 0 0 20px rgba(244, 63, 94, 0.8), 0 0 40px rgba(244, 63, 94, 0.4); }
+        @keyframes horrorAnimate {
+            0% { background-color: #05050a; filter: invert(0); }
+            10% { background-color: #450a0a; filter: invert(0.2); }
+            20% { background-color: #05050a; }
+            30% { background-color: #7f1d1d; filter: hue-rotate(90deg); }
+            40% { background-color: #000; }
+            50% { background-color: #b91c1c; filter: invert(1); }
+            100% { background-color: #05050a; }
+        }
+        .horror-active { animation: horrorAnimate 0.15s infinite !important; }
+        .horror-text { font-family: 'Orbitron', sans-serif; color: #fff !important; text-shadow: 5px 5px #ff0000, -5px -5px #000; }
+    </style>
+</head>
+<body id="main-bg" class="text-slate-200 min-h-screen flex items-center justify-center relative overflow-hidden select-none">
+    <canvas id="cyber-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40 z-0"></canvas>
+    <div class="relative z-10 w-full max-w-2xl px-6 text-center">
+        <div id="screen-1" class="transition-all duration-700 transform scale-100">
+            <div class="mb-4 text-rose-500 font-bold tracking-[0.5em] text-xs uppercase animate-pulse">[ limb0.imran l2assad ]</div>
+            <h1 class="cyber-title text-4xl md:text-6xl font-black text-white mb-12 uppercase tracking-wide">wlc my princess <br><span class="text-rose-500">Sara</span></h1>
+            <button onclick="bootSystem()" class="relative group px-16 py-5 bg-transparent border-2 border-rose-500 uppercase font-black tracking-widest text-rose-500 hover:text-white overflow-hidden transition-all duration-300 rounded-none shadow-[0_0_15px_rgba(244,63,94,0.3)] cursor-pointer">
+                <span class="absolute inset-0 w-0 bg-rose-500 transition-all duration-300 ease-out group-hover:w-full z-0"></span>
+                <span class="relative z-10">ENTER SARA</span>
+            </button>
+        </div>
+        <div id="screen-2" class="hidden opacity-0 transform scale-95 transition-all duration-700">
+            <h2 id="main-text" class="text-2xl md:text-4xl font-bold leading-relaxed text-white mb-16 tracking-wide">bb sara malikat lmolok mihwar lkawn zwina aji n9tlo l jafaf l3atifi bjoj؟</h2>
+            <div id="btn-group" class="flex flex-row justify-center items-center gap-8">
+                <button onclick="actionAh()" class="px-14 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xl tracking-wider rounded-none transition-all cursor-pointer shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:scale-105">Ah 😍</button>
+                <button onclick="actionLa()" class="px-14 py-4 bg-slate-800 hover:bg-rose-950 text-slate-400 hover:text-rose-400 font-black text-xl tracking-wider rounded-none transition-all cursor-pointer border border-slate-700 hover:border-rose-800">La ❌</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('cyber-canvas'); const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        let particles = []; for(let i = 0; i < 50; i++) { particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, speed: 1 + Math.random() * 3, radius: Math.random() * 2 }); }
+        function draw() { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#f43f5e'; particles.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2); ctx.fill(); p.y += p.speed; if(p.y > canvas.height) { p.y = 0; p.x = Math.random() * canvas.width; } }); requestAnimationFrame(draw); } draw();
+        function bootSystem() { document.getElementById('screen-1').classList.add('opacity-0', 'scale-90'); setTimeout(() => { document.getElementById('screen-1').classList.add('hidden'); const s2 = document.getElementById('screen-2'); s2.classList.remove('hidden'); setTimeout(() => { s2.classList.remove('opacity-0', 'scale-95'); s2.classList.add('opacity-100', 'scale-100'); }, 50); }, 600); }
+        function actionAh() { document.getElementById('main-bg').classList.remove('horror-active'); const txt = document.getElementById('main-text'); txt.innerHTML = "yaalah dozi prv ach ba9a baga abb 😏❤️"; txt.className = "cyber-title text-3xl md:text-5xl font-black text-emerald-400 tracking-widest"; document.getElementById('btn-group').classList.add('hidden'); }
+        function actionLa() { document.getElementById('main-bg').classList.add('horror-active'); const txt = document.getElementById('main-text'); txt.innerHTML = "SYSTEM ERROR: ACCESS DENIED. RE-SELECT NOW! ☠️👿"; txt.className = "horror-text text-2xl md:text-4xl font-black"; }
+    </script>
+</body>
+</html>
